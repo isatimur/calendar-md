@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar · Ask for a calendar or planner for any year and language, and print it.</title>
+<meta name="description" content="Ask for a calendar or planner for any year and language, and print it. An open-source agent skill and zero-dependency Node CLI: wall calendars, year planners, weekly and daily pages, habit trackers.">
+<link rel="canonical" href="https://isatimur.github.io/calendar-md/">
+<meta name="theme-color" content="#101a2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calendar">
+<meta property="og:description" content="Ask for a calendar or planner for any year and language, and print it.">
+<meta property="og:url" content="https://isatimur.github.io/calendar-md/">
+<meta property="og:image" content="https://isatimur.github.io/calendar-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Calendar: three printed calendar pages made by the calendar-md skill, beside the line: ask for a calendar or planner for any year and language, and print it.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="calendar-md home"><img src="favicon.svg" width="26" height="26" alt="">calendar-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/calendar-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Open-source agent skill · zero-dependency CLI</p>
+        <h1>Ask for a calendar or planner for any year and language, <em>and print it.</em></h1>
+        <p class="lede">Tell your agent what you need: a family wall calendar, a term planner, a habit tracker. It writes a small JSON file, shows you three looks, and renders pages sized for A4, A5, Letter or A3.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="examples/moreira-family-2027-botanical.html">Open a real calendar</a>
+        </div>
+        <p class="one-liner"><code>npx skills add isatimur/calendar-md</code></p>
+      </div>
+      <div class="hero-art">
+        <a class="sheet s1" href="examples/okafor-allotment-2027-swiss.html"><img src="shots/ex-okafor-allotment-2027.jpg" width="1686" height="1191" alt="A year planner in the Swiss grid theme: twelve small months in black and red, with a list of sowing dates for an allotment"></a>
+        <a class="sheet s2" href="examples/al-rashid-family-2027-bauhaus.html"><img src="shots/ex-al-rashid-family-2027.jpg" width="1191" height="1685" alt="An Arabic wall calendar cover in the Bauhaus theme: red, blue and yellow shapes over the year 2027 in Arabic-Indic digits"></a>
+        <a class="sheet s3" href="examples/moreira-family-2027-botanical.html"><img src="shots/ex-moreira-family-2027.jpg" width="1191" height="1685" alt="A Portuguese family wall calendar cover in the botanical theme: a watercolour wreath of twelve seasonal branches around 2027"></a>
+      </div>
+    </div>
+    <div class="wrap moon-row">
+      <img src="shots/moons.svg" width="620" height="20" alt="The Moon for each day of January 2027, as the engine computes it: new on the 7th, full on the 22nd">
+      <span>January 2027, computed by the engine</span>
+    </div>
+  </section>
+
+  <section class="week" aria-labelledby="what-title">
+    <div class="wrap">
+      <h2 id="what-title"><span class="num">00</span>A week of reasons</h2>
+      <ol class="days">
+        <li><b>Mon</b><h3>Any year</h3><p>From 1900 to 2200, a whole year or any range of months, weeks or days.</p></li>
+        <li><b>Tue</b><h3>Any language</h3><p>Month and day names come from your system's Intl data, in the right script.</p></li>
+        <li><b>Wed</b><h3>Right to left</h3><p>Arabic, Hebrew, Persian and Urdu pages run right to left, grids and all.</p></li>
+        <li><b>Thu</b><h3>Your dates only</h3><p>No built-in holidays. You list birthdays, holidays and trips; nothing is guessed.</p></li>
+        <li><b>Fri</b><h3>ISO weeks</h3><p>Week numbers follow ISO 8601, tested at the turn of the year and in leap years.</p></li>
+        <li class="we"><b>Sat</b><h3>Moon phases</h3><p>Meeus's algorithm, tested against published dates. Each moon sits by its own day.</p></li>
+        <li class="we"><b>Sun</b><h3>Made to print</h3><p>One HTML file, sized for its paper. A check prints every example to PDF.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title"><span class="num">01</span>How it works</h2>
+      <div class="how">
+        <blockquote class="ask">“Make us a wall calendar for 2027 in Portuguese. Weeks start on Monday. Add the kids’ birthdays and our holiday in Gerês, 2 to 13 August.”</blockquote>
+        <ol class="steps">
+          <li><span>1</span><div><h3>Ask in plain words</h3><p>The agent asks only for what is missing: the year, the layout, the language, your dates.</p></div></li>
+          <li><span>2</span><div><h3>Pick a look</h3><p>It renders your calendar in three themes side by side. You choose one.</p></div></li>
+          <li><span>3</span><div><h3>Print it</h3><p>You get one HTML file. Print it from the browser, or save a PDF when Playwright is there.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes" class="dark" aria-labelledby="themes-title">
+    <div class="wrap">
+      <h2 id="themes-title"><span class="num">02</span>Five themes, one April</h2>
+      <p class="intro">The same April page of the same family calendar. Each theme has its own type, grid and art, drawn as SVG by the engine.</p>
+      <ul class="themes">
+        <li><a href="examples/moreira-family-2027-swiss.html"><img src="shots/swiss.jpg" width="1191" height="1685" loading="lazy" alt="April in the Swiss grid theme: a giant 04, black concentric arcs and a red sun above a black-ruled month grid"></a><h3>Swiss grid</h3><p>Heavy grotesk, black hairlines, one red.</p></li>
+        <li><a href="examples/moreira-family-2027-washi.html"><img src="shots/washi.jpg" width="1191" height="1685" loading="lazy" alt="April in the Japanese minimal theme: a brushed ink circle, a vermilion seal and falling cherry petals above a quiet serif grid"></a><h3>Japanese minimal</h3><p>Mincho serif, sumi ink, an ensō and a seal.</p></li>
+        <li><a href="examples/moreira-family-2027-botanical.html"><img src="shots/botanical.jpg" width="1191" height="1685" loading="lazy" alt="April in the botanical theme: watercolour branches of pink blossom above soft green rounded day cells"></a><h3>Botanical</h3><p>Watercolour branches that change each month.</p></li>
+        <li><a href="examples/moreira-family-2027-bauhaus.html"><img src="shots/bauhaus.jpg" width="1191" height="1685" loading="lazy" alt="April in the Bauhaus theme: a yellow 04 on black beside red, blue and yellow circles and squares"></a><h3>Bold Bauhaus</h3><p>Wide black type and primary shapes.</p></li>
+        <li><a href="examples/moreira-family-2027-journal.html"><img src="shots/journal.jpg" width="1191" height="1685" loading="lazy" alt="April in the quiet journal theme: a row of the month's moons over a dot grid, with an italic serif month name"></a><h3>Quiet journal</h3><p>Soft serif, dot grid, the Moon for every day.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="examples" aria-labelledby="examples-title">
+    <div class="wrap">
+      <h2 id="examples-title"><span class="num">03</span>Six calendars, five layouts</h2>
+      <p class="intro">Every example is fictional and ships in <code>examples/</code>. Open one to see all its pages; each opens in its own theme.</p>
+      <ul class="examples">
+        <li><a href="examples/moreira-family-2027-botanical.html"><img src="shots/ex-moreira-family-2027.jpg" width="1191" height="1685" loading="lazy" alt="Cover of the Moreira family wall calendar: a watercolour wreath around 2027"></a><p class="tag">Wall · Portuguese · A4</p><h3>A family kitchen calendar</h3><p>A cover and twelve months, with birthdays, school dates and holidays the family listed.</p></li>
+        <li><a href="examples/al-rashid-family-2027-bauhaus.html"><img src="shots/ex-al-rashid-family-2027.jpg" width="1191" height="1685" loading="lazy" alt="Cover of the Al-Rashid family calendar in Arabic: bold shapes over the year in Arabic-Indic digits"></a><p class="tag">Wall · Arabic · right to left</p><h3>An Arabic monthly calendar</h3><p>Weeks start on Saturday, digits are Arabic-Indic, and the grid runs right to left.</p></li>
+        <li><a href="examples/okafor-allotment-2027-swiss.html"><img src="shots/ex-okafor-allotment-2027.jpg" width="1686" height="1191" loading="lazy" alt="A one-page year planner for an allotment, with sowing periods shaded in the small months"></a><p class="tag">Year at a glance · English</p><h3>A gardener’s planting year</h3><p>Sowing and planting windows on one landscape page, with a list of key dates.</p></li>
+        <li><a href="examples/lindqvist-autumn-term-2026-journal.html"><img src="shots/ex-lindqvist-autumn-term-2026.jpg" width="840" height="1191" loading="lazy" alt="A weekly planner page for a university term, with lined day boxes and a row of moons"></a><p class="tag">Weekly · English · A5</p><h3>An academic term planner</h3><p>A page per week for fourteen weeks: lectures, deadlines and a reading week.</p></li>
+        <li><a href="examples/hayashi-habits-2027-washi.html"><img src="shots/ex-hayashi-habits-2027.jpg" width="1686" height="1191" loading="lazy" alt="A Japanese habit tracker for January: seven habits down the side and a circle for every day"></a><p class="tag">Habit tracker · Japanese</p><h3>A winter habit tracker</h3><p>Seven habits, three months, a circle to fill in for every day.</p></li>
+        <li><a href="examples/levi-daily-2027-swiss.html"><img src="shots/ex-levi-daily-2027.jpg" width="840" height="1191" loading="lazy" alt="A Hebrew daily page: a big date, an hourly schedule, priorities and a to-do list, laid out right to left"></a><p class="tag">Daily · Hebrew · A5</p><h3>A launch-week day planner</h3><p>One page a day with hours, priorities, a to-do list and notes.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install" class="install-sec" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title"><span class="num">04</span>Install</h2>
+      <p class="intro">Pick the line for your agent. The skill carries its own command-line tool. It needs Node 20 or newer and nothing else.</p>
+      <div class="install">
+        <div class="card">
+          <h3>Claude Code</h3>
+          <p>Add the plugin from this repository.</p>
+<pre><code>/plugin marketplace add isatimur/calendar-md
+/plugin install calendar-md@calendar-md</code></pre>
+        </div>
+        <div class="card">
+          <h3>Cursor, Codex and other agents</h3>
+          <p>Install the skill with skills.sh.</p>
+<pre><code>npx skills add isatimur/calendar-md</code></pre>
+        </div>
+        <div class="card wide">
+          <h3>Command line</h3>
+          <p>Run the engine from a clone. No packages to install.</p>
+<pre><code><span class="c"># render the family wall calendar, 13 A4 pages</span>
+git clone https://github.com/isatimur/calendar-md
+cd calendar-md
+node cli/calendar-md.mjs render examples/moreira-family-2027.json --theme washi --paper a4
+node cli/calendar-md.mjs preview examples/moreira-family-2027.json   <span class="c"># three themes side by side</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a class="mark" href="https://github.com/isatimur/calendar-md">calendar-md on GitHub</a>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+    <p>Open source under the <a href="https://github.com/isatimur/calendar-md/blob/main/LICENSE">MIT licence</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

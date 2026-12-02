@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/calendar-md/main/schema/calendar-md.schema.json",
+  "title": "Plot 14 · planting year",
+  "subtitle": "Ada Okafor, Hollins Lane allotments",
+  "layout": "year",
+  "year": 2027,
+  "locale": "en-GB",
+  "week_start": "monday",
+  "time_zone": "Europe/London",
+  "theme": "swiss",
+  "paper": "a4",
+  "events": [
+    { "date": "2027-02-15", "label": "Sow broad beans", "end": "2027-03-12" },
+    { "date": "2027-03-01", "label": "Tomatoes indoors", "end": "2027-03-26" },
+    { "date": "2027-03-13", "label": "Seed swap at the hut" },
+    { "date": "2027-04-01", "label": "Plant first earlies", "end": "2027-04-16" },
+    { "date": "2027-04-26", "label": "Sow beetroot and chard" },
+    { "date": "2027-05-10", "label": "Our last-frost guess" },
+    { "date": "2027-05-24", "label": "Courgettes and squash out", "end": "2027-06-04" },
+    { "date": "2027-06-19", "label": "Open day" },
+    { "date": "2027-07-05", "label": "Lift the garlic", "end": "2027-07-16" },
+    { "date": "2027-08-14", "label": "Show: onions and beans" },
+    { "date": "2027-09-01", "label": "Sow winter salad", "end": "2027-09-17" },
+    { "date": "2027-10-09", "label": "Apple pressing" },
+    { "date": "2027-10-18", "label": "Plant garlic", "end": "2027-11-05" },
+    { "date": "2027-11-27", "label": "Order seeds for 2028" },
+    { "date": "2027-12-04", "label": "Rent due, plot 14" }
+  ]
+}

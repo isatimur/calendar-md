@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/calendar-md/main/schema/calendar-md.schema.json",
+  "title": "Calendar",
+  "description": "One printable calendar or planner: a date range, a language, a layout, and the user's own events.",
+  "type": "object",
+  "required": ["title"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80, "description": "The name on the cover and on each page." },
+    "subtitle": { "type": "string", "maxLength": 120, "description": "A short line under the title." },
+    "layout": {
+      "enum": ["year", "wall", "weekly", "daily", "habits"],
+      "default": "wall",
+      "description": "year: one page. wall: a cover and one page per month. weekly: a week per page or per spread. daily: one page per day. habits: one tracker page per month."
+    },
+    "year": { "type": "integer", "minimum": 1900, "maximum": 2200, "description": "A whole calendar year. Use this or start/end, not both." },
+    "start": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$",
+      "description": "First day (YYYY-MM-DD) or first month (YYYY-MM). Without end, the range is 12 months (7 days for daily)."
+    },
+    "end": { "type": "string", "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$", "description": "Last day (YYYY-MM-DD) or last month (YYYY-MM)." },
+    "locale": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$",
+      "default": "en",
+      "description": "BCP 47 language tag such as en-GB, pt-PT, ar-EG or ja-JP. Month and day names come from Intl. Arabic, Hebrew, Persian and Urdu set the page right to left."
+    },
+    "numbering": { "type": "string", "description": "Intl numbering system, such as latn, arab, arabext, deva, thai or hanidec." },
+    "week_start": { "enum": ["monday", "sunday", "saturday"], "description": "First day of the week. Default: the locale's own first day." },
+    "time_zone": { "type": "string", "default": "UTC", "description": "IANA time zone for moon phase days, such as Europe/Lisbon." },
+    "week_numbers": { "type": "boolean", "default": true, "description": "Show ISO 8601 week numbers." },
+    "moon": { "type": "boolean", "default": true, "description": "Show the four principal moon phases." },
+    "weekly_style": { "enum": ["page", "spread"], "default": "page", "description": "weekly layout: one page per week, or two facing pages." },
+    "day_hours": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 0, "maximum": 24 },
+      "minItems": 2,
+      "maxItems": 2,
+      "default": [7, 21],
+      "description": "daily layout: first and last hour of the schedule. At most 18 hours apart."
+    },
+    "theme": { "enum": ["swiss", "washi", "botanical", "bauhaus", "journal"], "default": "swiss" },
+    "paper": { "enum": ["a4", "a5", "letter", "a3"], "default": "a4" },
+    "orientation": { "enum": ["portrait", "landscape"], "description": "Default: landscape for year and habits, portrait for the rest." },
+    "events": {
+      "type": "array",
+      "maxItems": 500,
+      "description": "The user's own dates. The engine has no holiday data of its own.",
+      "items": {
+        "type": "object",
+        "required": ["date", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "YYYY-MM-DD. For a yearly birthday, the date of birth." },
+          "end": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "Last day of a span, such as a holiday trip." },
+          "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+          "kind": { "enum": ["event", "birthday", "holiday"], "default": "event" },
+          "yearly": { "type": "boolean", "default": false, "description": "Repeat on the same day every year. A 29 February date shows on 28 February in other years." }
+        }
+      }
+    },
+    "habits": {
+      "type": "array",
+      "maxItems": 16,
+      "items": { "type": "string", "maxLength": 40 },
+      "description": "habits layout: one row per habit. Empty: ten blank rows."
+    },
+    "month_notes": {
+      "type": "object",
+      "propertyNames": { "pattern": "^\\d{4}-\\d{2}$" },
+      "additionalProperties": { "type": "string", "maxLength": 300 },
+      "description": "A note per month, keyed YYYY-MM."
+    },
+    "cover": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "image": { "type": "string", "description": "https:// URL, relative file path, or data:image/ URI (not SVG)." },
+        "alt": { "type": "string", "maxLength": 120 }
+      },
+      "description": "wall layout: an optional cover photo. Without it, the theme draws its own art."
+    },
+    "images": {
+      "type": "object",
+      "propertyNames": { "pattern": "^\\d{4}-\\d{2}$" },
+      "additionalProperties": { "type": "string" },
+      "description": "wall layout: an optional photo per month, keyed YYYY-MM."
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "notes": { "type": "string", "maxLength": 30 },
+        "priorities": { "type": "string", "maxLength": 30 },
+        "todo": { "type": "string", "maxLength": 30 },
+        "habit": { "type": "string", "maxLength": 30 },
+        "dates": { "type": "string", "maxLength": 30 },
+        "schedule": { "type": "string", "maxLength": 30 }
+      },
+      "description": "Override the few planner words that Intl does not supply."
+    }
+  }
+}

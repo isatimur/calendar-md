@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/calendar-md/main/schema/calendar-md.schema.json",
+  "title": "林 美咲の習慣ノート",
+  "subtitle": "冬の三か月",
+  "layout": "habits",
+  "start": "2027-01",
+  "end": "2027-03",
+  "locale": "ja-JP",
+  "week_start": "monday",
+  "time_zone": "Asia/Tokyo",
+  "theme": "washi",
+  "paper": "a4",
+  "habits": ["朝のストレッチ", "日記を書く", "水を二リットル", "読書三十分", "英語の勉強", "散歩二十分", "夜十一時までに寝る"],
+  "events": [
+    { "date": "2027-01-01", "label": "元日", "kind": "holiday" },
+    { "date": "2027-01-11", "label": "成人の日", "kind": "holiday" },
+    { "date": "2027-02-11", "label": "建国記念の日", "kind": "holiday" },
+    { "date": "2027-02-23", "label": "天皇誕生日", "kind": "holiday" },
+    { "date": "2027-03-21", "label": "春分の日", "kind": "holiday" }
+  ],
+  "month_notes": {
+    "2027-01": "目標：毎朝五分でもストレッチをする。",
+    "2027-02": "読書は通勤電車で。",
+    "2027-03": "三か月の振り返りを書く。"
+  }
+}

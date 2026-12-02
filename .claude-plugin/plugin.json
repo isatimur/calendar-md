@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "calendar-md",
+  "displayName": "Calendar",
+  "version": "0.1.0",
+  "description": "Ask for a calendar or planner for any year and language, and print it. One HTML file, print-ready, with themes. Install: /plugin marketplace add isatimur/calendar-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/calendar-md/",
+  "repository": "https://github.com/isatimur/calendar-md",
+  "license": "MIT",
+  "keywords": ["print", "html", "pdf", "agent-skill", "claude-code", "claude-skill"]
+}

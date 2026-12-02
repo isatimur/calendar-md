@@ -1,0 +1,32 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/calendar-md/main/schema/calendar-md.schema.json",
+  "title": "Saga Lindqvist · Autumn term",
+  "subtitle": "History BA, second year, Northmoor University",
+  "layout": "weekly",
+  "start": "2026-09-07",
+  "end": "2026-12-13",
+  "locale": "en-GB",
+  "week_start": "monday",
+  "time_zone": "Europe/London",
+  "theme": "journal",
+  "paper": "a5",
+  "events": [
+    { "date": "2026-09-07", "label": "Welcome week", "end": "2026-09-11" },
+    { "date": "2026-09-09", "label": "Library induction 14:00" },
+    { "date": "2026-09-14", "label": "Teaching starts" },
+    { "date": "2026-09-16", "label": "Seminar: Baltic trade 10:00" },
+    { "date": "2026-09-25", "label": "Choir auditions" },
+    { "date": "2026-10-02", "label": "Reading list for essay one" },
+    { "date": "2026-10-12", "label": "Dad", "kind": "birthday" },
+    { "date": "2026-10-23", "label": "Essay one due: Hanseatic towns" },
+    { "date": "2026-10-26", "label": "Reading week", "end": "2026-10-30" },
+    { "date": "2026-11-04", "label": "Tutor meeting 11:30" },
+    { "date": "2026-11-13", "label": "Archive visit, county records" },
+    { "date": "2026-11-20", "label": "Elin", "kind": "birthday" },
+    { "date": "2026-11-27", "label": "Group presentation" },
+    { "date": "2026-12-04", "label": "Essay two due: maps and power" },
+    { "date": "2026-12-09", "label": "Choir concert 19:30" },
+    { "date": "2026-12-11", "label": "Last day of term" },
+    { "date": "2026-12-13", "label": "Train home to Uppsala" }
+  ]
+}

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="he-IL" dir="rtl" data-fit="pending" data-locale="he-IL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יומן עבודה — דנה לוי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Noto+Sans+Hebrew:wght@400;600;800&amp;display=swap">
+<style>
+@page{size:148mm 210mm;margin:0}
+:root{--page-w:148mm;--page-h:210mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#cdcdc8;display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:flex-start;padding:36px 12px}
+.sheet{--pad:calc(var(--k)*8mm);--lh:calc(var(--k)*6.2mm);position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  padding:var(--pad);background:var(--paper);color:var(--ink);font-family:var(--text);font-size:calc(var(--k)*8pt);line-height:1.25;
+  box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 40px rgba(0,0,0,.18);overflow-wrap:break-word;font-variant-numeric:lining-nums;font-kerning:normal}
+.sheet>*{flex:none;min-width:0}
+.sheet ul,.sheet ol{list-style:none}
+.sheet h1,.sheet h2,.sheet h3{font-weight:inherit;font-size:inherit}
+.sheet svg{display:block}
+.sheet img{display:block;width:100%;height:100%;object-fit:cover}
+.moon{width:1em;height:1em;flex:none;color:var(--moon,var(--muted))}
+.lines{flex:1 1 auto;min-height:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--lh) - .22mm),var(--rule) calc(var(--lh) - .22mm),var(--rule) var(--lh))}
+.lines.dots{background:radial-gradient(circle,var(--dot,var(--rule)) .3mm,transparent .36mm) 0 0/var(--lh) var(--lh)}
+.note-h{font-size:.74em;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:.45em}
+.band{display:none}
+.art{position:relative;overflow:hidden}
+.art>svg{width:100%;height:100%}
+
+/* events */
+.evs{flex:1 1 auto;min-height:0;overflow:hidden;margin-top:.25em;font-size:.66em;line-height:1.16}
+.evs li{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:.18em;hyphens:auto}
+.evs li.more{display:block;color:var(--muted);font-weight:600}
+.ev.k-holiday{color:var(--hol)}
+.ev.k-birthday::before{content:"";display:inline-block;width:.6em;height:.6em;border:.22mm solid currentColor;border-radius:50%;margin-inline-end:.3em;vertical-align:-.02em}
+
+/* wall: cover */
+.wall-cover .cover-art{flex:0 0 var(--cover-h);height:var(--cover-h);margin:calc(var(--pad)*-1) calc(var(--pad)*-1) 0}
+.cover-text{flex:1 1 auto;min-height:0;overflow:hidden;padding-top:calc(var(--k)*7mm)}
+.cover-year{font-family:var(--display);font-size:1.5em;letter-spacing:.06em}
+.cover-title{font-family:var(--display);font-size:3.4em;line-height:1.02;margin-top:.1em}
+.cover-sub{margin-top:.55em;font-size:1.1em;color:var(--muted)}
+.cover-months{display:flex;flex-wrap:wrap;gap:.25em 1.1em;margin-top:calc(var(--k)*6mm);font-size:.78em;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+
+/* wall: month */
+.wall-month .art{flex:0 0 var(--art-h);height:var(--art-h);margin:calc(var(--pad)*-1) calc(var(--pad)*-1) 0}
+.mhead{display:flex;align-items:baseline;gap:.5em;padding:.8em 0 .55em}
+.mnum,.mtitle{display:none}
+.mname{font-family:var(--display);font-size:2.6em;line-height:1}
+.myear{margin-inline-start:auto;font-family:var(--display);font-size:1.3em}
+.mgrid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:calc(var(--k)*5mm) repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(var(--rows),minmax(0,1fr))}
+.mgrid.no-wk{grid-template-columns:repeat(7,minmax(0,1fr))}
+.dow,.wk-h{font-size:.74em;padding:.35em .45em;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-h{color:var(--muted);padding-inline:0}
+.wk{font-size:.62em;color:var(--muted);padding-top:.7em}
+.day{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;padding:.35em .45em;border-top:.2mm solid var(--rule)}
+.dh{display:flex;align-items:center;gap:.4em}
+.dn{font-family:var(--num,var(--display));font-size:1.35em;line-height:1}
+.day .moon{width:.9em;height:.9em}
+.day.out .dn{opacity:.3}
+.day.hol .dn,.day.sun .dn{color:var(--hol)}
+.day.rng{background:var(--tint)}
+.day.rng-holiday{background:var(--tint-hol)}
+.mfoot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(var(--k)*7mm);height:calc(var(--h)*.13);padding-top:calc(var(--k)*3.5mm)}
+.mnote{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.note-t{font-size:.8em;line-height:1.35;overflow:hidden}
+.mminis{display:flex;gap:calc(var(--k)*5mm);min-height:0}
+.mminis .mini{width:calc(var(--k)*27mm)}
+
+/* mini month */
+.mini{display:flex;flex-direction:column;min-height:0;min-width:0}
+.mini-h{font-family:var(--display);font-size:.95em;margin-bottom:.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-grid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(6,minmax(0,1fr));font-size:.72em;text-align:center;align-items:center;line-height:1}
+.mini-grid.wk{grid-template-columns:minmax(0,.85fr) repeat(7,minmax(0,1fr))}
+.mdow{font-size:.86em;color:var(--muted);padding-bottom:.35em}
+.mw{font-size:.74em;color:var(--muted);opacity:.8}
+.md{position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center;font-family:var(--num,var(--text))}
+.md.hol,.md.sun{color:var(--hol)}
+.md.ev::after{content:"";position:absolute;bottom:4%;left:50%;width:.34em;height:.34em;margin-left:-.17em;border-radius:50%;background:var(--accent)}
+.md.bd::before{content:"";position:absolute;top:50%;left:50%;width:1.75em;height:1.75em;margin:-.875em 0 0 -.875em;border:.22mm solid var(--accent);border-radius:50%}
+.md.rng{background:var(--tint)}
+.md.rng-holiday{background:var(--tint-hol)}
+.md.hol{font-weight:700}
+
+/* year */
+.yhead{display:flex;align-items:flex-end;gap:1em;padding-bottom:calc(var(--k)*4.5mm)}
+.yhead-t{flex:1 1 auto;min-width:0}
+.ytitle{font-family:var(--display);font-size:2.3em;line-height:1.05}
+.ysub{margin-top:.35em;color:var(--muted)}
+.yyear{font-family:var(--display);font-size:2.3em;line-height:1;white-space:nowrap}
+.ybody{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 22%;gap:calc(var(--k)*7mm)}
+.portrait .ybody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 22%;gap:calc(var(--k)*5mm)}
+.ybody.no-dates{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.ymonths{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(var(--yrows),minmax(0,1fr));gap:calc(var(--k)*4.5mm) calc(var(--k)*6mm);min-height:0}
+.ydates{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.kd-h{font-size:.74em;text-transform:uppercase;letter-spacing:.12em;margin-bottom:.5em;color:var(--muted)}
+.kd{flex:1 1 auto;min-height:0;overflow:hidden;font-size:.8em}
+.portrait .kd{columns:3;column-gap:calc(var(--k)*6mm);column-fill:auto}
+.kd li{display:grid;grid-template-columns:3.4em 3.6em minmax(0,1fr);gap:.4em;padding:.3em 0;border-top:.2mm solid var(--rule);align-items:baseline;break-inside:avoid}
+.kd li.more{display:block;color:var(--muted);font-weight:600}
+.kd-d{font-family:var(--num,var(--display));font-weight:600;white-space:nowrap}
+.kd-m{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kd .k-holiday .kd-l{color:var(--hol)}
+
+/* weekly */
+.whead{display:flex;align-items:flex-end;gap:1em;padding-bottom:calc(var(--k)*3mm);border-bottom:.3mm solid var(--ink)}
+.whead-t{flex:1 1 auto;min-width:0}
+.wlabel{font-size:.78em;text-transform:uppercase;letter-spacing:.12em;color:var(--accent)}
+.wrange{font-family:var(--display);font-size:1.9em;line-height:1.08}
+.wyear{font-family:var(--display);font-size:1.3em;white-space:nowrap}
+.wdays{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));grid-auto-flow:column;column-gap:calc(var(--k)*6mm)}
+.week-spread .wdays{grid-template-columns:minmax(0,1fr);grid-auto-flow:row}
+.wday,.wnotes{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;padding-top:.55em;border-bottom:.2mm solid var(--rule)}
+.wd-h{display:flex;align-items:baseline;gap:.5em}
+.wd-n{font-family:var(--num,var(--display));font-size:2em;line-height:1}
+.wd-name{flex:0 1 auto;font-size:.82em;text-transform:uppercase;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wd-h .moon{width:1.05em;height:1.05em;align-self:center}
+.wday .evs{flex:0 1 auto;max-height:46%;font-size:.8em}
+.wday .lines{margin-top:.35em}
+.wday.hol .wd-n,.wday.sun .wd-n{color:var(--hol)}
+.wday.rng .wd-name{color:var(--accent)}
+.wnotes .lines{margin-bottom:.4em}
+
+/* daily */
+.dhead{display:flex;align-items:center;gap:calc(var(--k)*4mm);padding-bottom:calc(var(--k)*3.5mm);border-bottom:.3mm solid var(--ink)}
+.dnum{font-family:var(--num,var(--display));font-size:4.4em;line-height:.85}
+.dtext{flex:1 1 auto;min-width:0}
+.dwd{font-family:var(--display);font-size:1.6em;line-height:1.1}
+.dmy{color:var(--muted);margin-top:.15em}
+.dmeta{display:flex;flex-direction:column;align-items:flex-end;gap:.25em;font-size:.78em;color:var(--muted);white-space:nowrap}
+.dmeta .moon{width:1.5em;height:1.5em}
+.day-page.hol .dnum,.day-page.sun .dnum{color:var(--hol)}
+.devs{display:flex;flex-wrap:wrap;gap:.2em 1.2em;padding:.6em 0 0;font-size:.9em;max-height:calc(var(--k)*15mm);overflow:hidden}
+.devs li{display:block;line-height:1.5}
+.devs li.more{color:var(--muted)}
+.dbody{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:calc(var(--k)*7mm);padding-top:calc(var(--k)*4mm)}
+.sched,.dside,.todo,.dnotes{display:flex;flex-direction:column;min-height:0}
+.hours{flex:1 1 auto;min-height:0;display:grid;grid-template-rows:repeat(var(--hrs),minmax(0,1fr))}
+.hours li{position:relative;border-top:.2mm solid var(--rule);background:linear-gradient(to right,var(--rule) 50%,transparent 0) 0 50%/calc(var(--k)*1.6mm) .2mm repeat-x}
+.hr{display:inline-block;font-size:.74em;color:var(--muted);padding:.25em .4em 0 0;background:var(--paper)}
+.dside{gap:calc(var(--k)*5mm)}
+.boxes{display:grid;gap:calc(var(--k)*1.6mm)}
+.boxes li{height:calc(var(--k)*7mm);border:.22mm solid var(--rule);border-radius:calc(var(--k)*1mm)}
+.todo,.dnotes{flex:1 1 0}
+.checks{flex:1 1 auto;min-height:0;display:grid;grid-template-rows:repeat(7,minmax(0,1fr))}
+.checks li{display:flex;align-items:center;border-bottom:.2mm solid var(--rule)}
+.checks li::before{content:"";width:.95em;height:.95em;border:.22mm solid var(--muted);border-radius:.18em}
+
+/* habits */
+.hhead{display:flex;align-items:flex-end;gap:1em;padding-bottom:calc(var(--k)*3.5mm)}
+.hhead-t{flex:1 1 auto;min-width:0}
+.htitle{font-size:.78em;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.hmonth{font-family:var(--display);font-size:2.4em;line-height:1}
+.hyear{font-family:var(--display);font-size:1.4em}
+.hgrid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,22%) repeat(var(--days),minmax(0,1fr));grid-template-rows:auto repeat(var(--rows),minmax(0,1fr))}
+.hcorner{font-size:.72em;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);align-self:end;padding-bottom:.45em}
+.hd{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:.7em;padding-bottom:.4em;line-height:1.15}
+.hd b{font-weight:600;font-family:var(--num,var(--text))}
+.hd i{font-style:normal;color:var(--muted);font-size:.85em}
+.hd.hol b,.hd.sun b{color:var(--hol)}
+.hname{display:flex;align-items:center;border-top:.2mm solid var(--rule);padding-inline-end:.6em;font-size:.9em;line-height:1.15;overflow:hidden}
+.hc{display:flex;align-items:center;justify-content:center;border-top:.2mm solid var(--rule)}
+.hc::after{content:"";width:64%;aspect-ratio:1;max-height:72%;border:.22mm solid var(--rule);border-radius:50%}
+.hc.we{background:var(--tint)}
+.hfoot{display:flex;height:calc(var(--h)*.15);padding-top:calc(var(--k)*4mm)}
+.hfoot .mnote{flex:1 1 auto}
+
+/* preview */
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview .sheets{display:flex;gap:24px;zoom:var(--zoom,.5)}
+.preview figcaption{font:500 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  html,body{width:var(--page-w)}
+  body{display:block;background:none;padding:0}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always}
+  .sheet:last-of-type{break-after:auto;page-break-after:auto}
+}
+
+.theme-bauhaus{--paper:#f2f0eb;--ink:#151515;--muted:#6b6a66;--rule:#c9c6be;--dot:#b3afa6;--accent:#1f46b5;--hol:#e2341d;--moon:#151515;--tint:#e6e3dc;--tint-hol:#f7d6cf;
+  --display:"Archivo","Arial Black","Helvetica Neue",Arial,"Noto Kufi Arabic","Noto Sans Hebrew","Noto Sans JP","Noto Sans SC",sans-serif;--text:"Archivo","Arial Black","Helvetica Neue",Arial,"Noto Kufi Arabic","Noto Sans Hebrew","Noto Sans JP","Noto Sans SC",sans-serif}
+.theme-bauhaus .note-h,.theme-bauhaus .kd-h,.theme-bauhaus .hcorner,.theme-bauhaus .htitle{font-weight:800;font-stretch:125%;color:var(--ink);letter-spacing:.08em}
+.theme-bauhaus .cover-year{display:none}
+.theme-bauhaus.wall-cover .cover-text{padding-top:calc(var(--k)*5mm)}
+.theme-bauhaus .cover-title{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:3em;line-height:.95;letter-spacing:-.01em}
+.theme-bauhaus .cover-sub{color:var(--ink);font-weight:500;margin-top:.7em}
+.theme-bauhaus .cover-months{font-weight:800;font-stretch:125%;color:var(--ink);gap:.3em 1em}
+.theme-bauhaus .cover-months li:nth-child(3n+1){color:#e2341d}
+.theme-bauhaus .cover-months li:nth-child(3n+2){color:#1f46b5}
+.theme-bauhaus .mhead{padding:.65em 0 .45em;border-bottom:1.4mm solid var(--ink);margin-bottom:.15em}
+.theme-bauhaus .mname{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:2.5em;letter-spacing:-.01em}
+.theme-bauhaus .myear{font-weight:900;font-stretch:125%;font-size:2.5em;line-height:1;color:#e2341d}
+.theme-bauhaus .dow{font-weight:800;font-stretch:125%;font-size:.7em;color:var(--ink)}
+.theme-bauhaus .dow.we,.theme-bauhaus .mdow.we{color:#1f46b5}
+.theme-bauhaus .wk-h,.theme-bauhaus .wk{color:#e2341d;font-weight:800}
+.theme-bauhaus .day{border-top:.5mm solid var(--ink);padding:.35em .4em}
+.theme-bauhaus .dn{font-weight:900;font-stretch:125%;font-size:1.5em}
+.theme-bauhaus .day.we .dn{color:#1f46b5}
+.theme-bauhaus .day.sun .dn{color:#1f46b5}
+.theme-bauhaus .day.hol .dn{color:#e2341d}
+.theme-bauhaus .day.out .dn{opacity:0}
+.theme-bauhaus .day.rng{background:#e6e3dc}
+.theme-bauhaus .day.rng.rs{box-shadow:inset calc(var(--k)*1.2mm) 0 0 #f4b400}
+.theme-bauhaus.rtl .day.rng.rs{box-shadow:inset calc(var(--k)*-1.2mm) 0 0 #f4b400}
+.theme-bauhaus .day.rng-holiday{background:#f7d6cf}
+.theme-bauhaus .evs{font-weight:600}
+.theme-bauhaus .ev.k-birthday::before{border-radius:0;background:#f4b400;border-color:#151515}
+.theme-bauhaus .mfoot{border-top:1.4mm solid var(--ink)}
+.theme-bauhaus .mini-h{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:.85em}
+.theme-bauhaus .md{font-weight:600}
+.theme-bauhaus .md.we{color:#1f46b5}
+.theme-bauhaus .md.hol{color:#e2341d}
+.theme-bauhaus .md.bd::before{border-radius:0;border-color:#151515;background:#f4b400;z-index:-1}
+.theme-bauhaus .md{z-index:0}
+.theme-bauhaus .md.ev::after{background:#e2341d;border-radius:0}
+.theme-bauhaus .band{display:block;width:calc(var(--k)*36mm);height:calc(var(--k)*8.4mm);align-self:center}
+.theme-bauhaus .yhead{border-bottom:1.4mm solid var(--ink);margin-bottom:calc(var(--k)*4mm);align-items:center}
+.theme-bauhaus .ytitle{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:2.4em}
+.theme-bauhaus .ysub{color:var(--ink)}
+.theme-bauhaus .yyear{font-weight:900;font-stretch:125%;font-size:3.4em;color:#e2341d;line-height:.85}
+.theme-bauhaus .kd li{border-top:.4mm solid var(--ink)}
+.theme-bauhaus .kd-d{font-weight:900;font-stretch:125%}
+.theme-bauhaus .kd-m{font-weight:700;text-transform:uppercase;color:#1f46b5}
+.theme-bauhaus .whead,.theme-bauhaus .dhead,.theme-bauhaus .hhead{border-bottom:1.4mm solid var(--ink);align-items:center}
+.theme-bauhaus .wlabel{font-weight:800;font-stretch:125%;color:#e2341d}
+.theme-bauhaus .wrange{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:1.7em}
+.theme-bauhaus .wyear{font-weight:900;font-stretch:125%;color:#1f46b5}
+.theme-bauhaus .wday,.theme-bauhaus .wnotes{border-bottom:.5mm solid var(--ink)}
+.theme-bauhaus .wd-n{font-weight:900;font-stretch:125%}
+.theme-bauhaus .wd-name{font-weight:800;font-stretch:115%}
+.theme-bauhaus .wday.we .wd-n{color:#1f46b5}
+.theme-bauhaus .dnum{font-weight:900;font-stretch:125%;font-size:5em;color:#e2341d}
+.theme-bauhaus .dwd{font-weight:900;font-stretch:125%;text-transform:uppercase}
+.theme-bauhaus .boxes li{border-radius:0;border:.5mm solid var(--ink)}
+.theme-bauhaus .boxes li:nth-child(1){border-inline-start:2.4mm solid #e2341d}
+.theme-bauhaus .boxes li:nth-child(2){border-inline-start:2.4mm solid #1f46b5}
+.theme-bauhaus .boxes li:nth-child(3){border-inline-start:2.4mm solid #f4b400}
+.theme-bauhaus .checks li::before{border-radius:50%;border:.4mm solid var(--ink)}
+.theme-bauhaus .hmonth{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:2.5em}
+.theme-bauhaus .hyear{font-weight:900;font-stretch:125%;color:#e2341d;font-size:2.4em}
+.theme-bauhaus .hhead{margin-bottom:calc(var(--k)*2mm)}
+.theme-bauhaus .hd b{font-weight:900}
+.theme-bauhaus .hd.we b{color:#1f46b5}
+.theme-bauhaus .hname{font-weight:700;border-top:.4mm solid var(--ink)}
+.theme-bauhaus .hc{border-top:.4mm solid var(--ink)}
+.theme-bauhaus .hc::after{border-radius:0;width:52%;border:.3mm solid var(--ink)}
+.theme-bauhaus .hc:nth-child(3n)::after{border-radius:50%}
+.theme-bauhaus .hc.we{background:#e6e3dc}
+
+</style>
+</head>
+<body>
+<section class="sheet theme-bauhaus layout-daily portrait day-page sun ev rtl m4" style="--w:148mm;--h:210mm;--k:1.0000;--art-h:84mm;--cover-h:155.4mm">
+<header class="dhead"><span class="dnum">4</span><div class="dtext"><p class="dwd">יום ראשון</p><p class="dmy">אפריל 2027</p></div>
+<div class="band" aria-hidden="true"><svg viewBox="0 0 60 14" preserveAspectRatio="xMidYMid meet" direction="ltr" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="58.05" cy="7" r="1.79" fill="none" stroke="#151515" stroke-width="0.31"/><rect x="51.16" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M46.06 8.79L47.85 5.21L49.64 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/><circle cx="42.75" cy="7" r="1.79" fill="#1f46b5" stroke="none" stroke-width="0.31"/><rect x="35.86" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M30.76 8.79L32.55 5.21L34.34 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/><circle cx="27.45" cy="7" r="1.79" fill="none" stroke="#151515" stroke-width="0.31"/><rect x="20.56" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M15.46 8.79L17.25 5.21L19.04 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/><circle cx="12.15" cy="7" r="1.79" fill="none" stroke="#151515" stroke-width="0.31"/><rect x="5.26" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M0.16 8.79L1.95 5.21L3.74 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/></svg></div>
+<p class="dmeta"><span>שבוע 13</span><span>94/365</span></p></header>
+<ul class="devs fit"><li class="ev k-event" dir="auto">פגישת צוות 9:00</li></ul>
+<div class="dbody" data-box><section class="sched"><h3 class="note-h">לוח זמנים</h3><ol class="hours" style="--hrs:12"><li><span class="hr">8</span></li><li><span class="hr">9</span></li><li><span class="hr">10</span></li><li><span class="hr">11</span></li><li><span class="hr">12</span></li><li><span class="hr">13</span></li><li><span class="hr">14</span></li><li><span class="hr">15</span></li><li><span class="hr">16</span></li><li><span class="hr">17</span></li><li><span class="hr">18</span></li><li><span class="hr">19</span></li></ol></section>
+<div class="dside"><section class="prio"><h3 class="note-h">עדיפויות</h3><ol class="boxes"><li></li><li></li><li></li></ol></section>
+<section class="todo"><h3 class="note-h">משימות</h3><ul class="checks"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul></section>
+<section class="dnotes"><h3 class="note-h">הערות</h3><div class="lines dots"></div></section></div></div>
+</section>
+<section class="sheet theme-bauhaus layout-daily portrait day-page ev rtl m4" style="--w:148mm;--h:210mm;--k:1.0000;--art-h:84mm;--cover-h:155.4mm">
+<header class="dhead"><span class="dnum">5</span><div class="dtext"><p class="dwd">יום שני</p><p class="dmy">אפריל 2027</p></div>
+<div class="band" aria-hidden="true"><svg viewBox="0 0 60 14" preserveAspectRatio="xMidYMid meet" direction="ltr" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="58.05" cy="7" r="1.79" fill="none" stroke="#151515" stroke-width="0.31"/><rect x="51.16" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M46.06 8.79L47.85 5.21L49.64 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/><circle cx="42.75" cy="7" r="1.79" fill="#1f46b5" stroke="none" stroke-width="0.31"/><rect x="35.86" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M30.76 8.79L32.55 5.21L34.34 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/><circle cx="27.45" cy="7" r="1.79" fill="none" stroke="#151515" stroke-width="0.31"/><rect x="20.56" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M15.46 8.79L17.25 5.21L19.04 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/><circle cx="12.15" cy="7" r="1.79" fill="none" stroke="#151515" stroke-width="0.31"/><rect x="5.26" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M0.16 8.79L1.95 5.21L3.74 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/></svg></div>
+<p class="dmeta"><span>שבוע 14</span><span>95/365</span></p></header>
+<ul class="devs fit"><li class="ev k-event" dir="auto">הצגה ללקוח — בית קפה אורנים</li></ul>
+<div class="dbody" data-box><section class="sched"><h3 class="note-h">לוח זמנים</h3><ol class="hours" style="--hrs:12"><li><span class="hr">8</span></li><li><span class="hr">9</span></li><li><span class="hr">10</span></li><li><span class="hr">11</span></li><li><span class="hr">12</span></li><li><span class="hr">13</span></li><li><span class="hr">14</span></li><li><span class="hr">15</span></li><li><span class="hr">16</span></li><li><span class="hr">17</span></li><li><span class="hr">18</span></li><li><span class="hr">19</span></li></ol></section>
+<div class="dside"><section class="prio"><h3 class="note-h">עדיפויות</h3><ol class="boxes"><li></li><li></li><li></li></ol></section>
+<section class="todo"><h3 class="note-h">משימות</h3><ul class="checks"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul></section>
+<section class="dnotes"><h3 class="note-h">הערות</h3><div class="lines dots"></div></section></div></div>
+</section>
+<section class="sheet theme-bauhaus layout-daily portrait day-page bd rtl m4" style="--w:148mm;--h:210mm;--k:1.0000;--art-h:84mm;--cover-h:155.4mm">
+<header class="dhead"><span class="dnum">6</span><div class="dtext"><p class="dwd">יום שלישי</p><p class="dmy">אפריל 2027</p></div>
+<div class="band" aria-hidden="true"><svg viewBox="0 0 60 14" preserveAspectRatio="xMidYMid meet" direction="ltr" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="58.05" cy="7" r="1.79" fill="none" stroke="#151515" stroke-width="0.31"/><rect x="51.16" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M46.06 8.79L47.85 5.21L49.64 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/><circle cx="42.75" cy="7" r="1.79" fill="#1f46b5" stroke="none" stroke-width="0.31"/><rect x="35.86" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M30.76 8.79L32.55 5.21L34.34 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/><circle cx="27.45" cy="7" r="1.79" fill="none" stroke="#151515" stroke-width="0.31"/><rect x="20.56" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M15.46 8.79L17.25 5.21L19.04 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/><circle cx="12.15" cy="7" r="1.79" fill="none" stroke="#151515" stroke-width="0.31"/><rect x="5.26" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M0.16 8.79L1.95 5.21L3.74 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/></svg></div>
+<p class="dmeta"><span>שבוע 14</span><span>96/365</span></p></header>
+<ul class="devs fit"><li class="ev k-birthday" dir="auto">נועה</li></ul>
+<div class="dbody" data-box><section class="sched"><h3 class="note-h">לוח זמנים</h3><ol class="hours" style="--hrs:12"><li><span class="hr">8</span></li><li><span class="hr">9</span></li><li><span class="hr">10</span></li><li><span class="hr">11</span></li><li><span class="hr">12</span></li><li><span class="hr">13</span></li><li><span class="hr">14</span></li><li><span class="hr">15</span></li><li><span class="hr">16</span></li><li><span class="hr">17</span></li><li><span class="hr">18</span></li><li><span class="hr">19</span></li></ol></section>
+<div class="dside"><section class="prio"><h3 class="note-h">עדיפויות</h3><ol class="boxes"><li></li><li></li><li></li></ol></section>
+<section class="todo"><h3 class="note-h">משימות</h3><ul class="checks"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul></section>
+<section class="dnotes"><h3 class="note-h">הערות</h3><div class="lines dots"></div></section></div></div>
+</section>
+<section class="sheet theme-bauhaus layout-daily portrait day-page ev rtl m4" style="--w:148mm;--h:210mm;--k:1.0000;--art-h:84mm;--cover-h:155.4mm">
+<header class="dhead"><span class="dnum">7</span><div class="dtext"><p class="dwd">יום רביעי</p><p class="dmy">אפריל 2027</p></div>
+<div class="band" aria-hidden="true"><svg viewBox="0 0 60 14" preserveAspectRatio="xMidYMid meet" direction="ltr" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="58.05" cy="7" r="1.79" fill="none" stroke="#151515" stroke-width="0.31"/><rect x="51.16" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M46.06 8.79L47.85 5.21L49.64 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/><circle cx="42.75" cy="7" r="1.79" fill="#1f46b5" stroke="none" stroke-width="0.31"/><rect x="35.86" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M30.76 8.79L32.55 5.21L34.34 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/><circle cx="27.45" cy="7" r="1.79" fill="none" stroke="#151515" stroke-width="0.31"/><rect x="20.56" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M15.46 8.79L17.25 5.21L19.04 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/><circle cx="12.15" cy="7" r="1.79" fill="none" stroke="#151515" stroke-width="0.31"/><rect x="5.26" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M0.16 8.79L1.95 5.21L3.74 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/></svg></div>
+<p class="dmeta"><span>שבוע 14</span><span>97/365</span><svg class="moon moon-new" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></p></header>
+<ul class="devs fit"><li class="ev k-event" dir="auto">השקת האתר</li></ul>
+<div class="dbody" data-box><section class="sched"><h3 class="note-h">לוח זמנים</h3><ol class="hours" style="--hrs:12"><li><span class="hr">8</span></li><li><span class="hr">9</span></li><li><span class="hr">10</span></li><li><span class="hr">11</span></li><li><span class="hr">12</span></li><li><span class="hr">13</span></li><li><span class="hr">14</span></li><li><span class="hr">15</span></li><li><span class="hr">16</span></li><li><span class="hr">17</span></li><li><span class="hr">18</span></li><li><span class="hr">19</span></li></ol></section>
+<div class="dside"><section class="prio"><h3 class="note-h">עדיפויות</h3><ol class="boxes"><li></li><li></li><li></li></ol></section>
+<section class="todo"><h3 class="note-h">משימות</h3><ul class="checks"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul></section>
+<section class="dnotes"><h3 class="note-h">הערות</h3><div class="lines dots"></div></section></div></div>
+</section>
+<section class="sheet theme-bauhaus layout-daily portrait day-page ev rtl m4" style="--w:148mm;--h:210mm;--k:1.0000;--art-h:84mm;--cover-h:155.4mm">
+<header class="dhead"><span class="dnum">8</span><div class="dtext"><p class="dwd">יום חמישי</p><p class="dmy">אפריל 2027</p></div>
+<div class="band" aria-hidden="true"><svg viewBox="0 0 60 14" preserveAspectRatio="xMidYMid meet" direction="ltr" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="58.05" cy="7" r="1.79" fill="none" stroke="#151515" stroke-width="0.31"/><rect x="51.16" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M46.06 8.79L47.85 5.21L49.64 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/><circle cx="42.75" cy="7" r="1.79" fill="#1f46b5" stroke="none" stroke-width="0.31"/><rect x="35.86" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M30.76 8.79L32.55 5.21L34.34 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/><circle cx="27.45" cy="7" r="1.79" fill="none" stroke="#151515" stroke-width="0.31"/><rect x="20.56" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M15.46 8.79L17.25 5.21L19.04 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/><circle cx="12.15" cy="7" r="1.79" fill="none" stroke="#151515" stroke-width="0.31"/><rect x="5.26" y="5.21" width="3.59" height="3.59" fill="none" stroke="#151515" stroke-width="0.31"/><path d="M0.16 8.79L1.95 5.21L3.74 8.79Z" fill="none" stroke="#151515" stroke-width="0.31" stroke-linejoin="miter"/></svg></div>
+<p class="dmeta"><span>שבוע 14</span><span>98/365</span></p></header>
+<ul class="devs fit"><li class="ev k-event" dir="auto">רואה החשבון 16:00</li></ul>
+<div class="dbody" data-box><section class="sched"><h3 class="note-h">לוח זמנים</h3><ol class="hours" style="--hrs:12"><li><span class="hr">8</span></li><li><span class="hr">9</span></li><li><span class="hr">10</span></li><li><span class="hr">11</span></li><li><span class="hr">12</span></li><li><span class="hr">13</span></li><li><span class="hr">14</span></li><li><span class="hr">15</span></li><li><span class="hr">16</span></li><li><span class="hr">17</span></li><li><span class="hr">18</span></li><li><span class="hr">19</span></li></ol></section>
+<div class="dside"><section class="prio"><h3 class="note-h">עדיפויות</h3><ol class="boxes"><li></li><li></li><li></li></ol></section>
+<section class="todo"><h3 class="note-h">משימות</h3><ul class="checks"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul></section>
+<section class="dnotes"><h3 class="note-h">הערות</h3><div class="lines dots"></div></section></div></div>
+</section>
+<script>(function(){var html=document.documentElement,nf;try{nf=new Intl.NumberFormat(html.getAttribute('data-locale')||'en')}catch(e){nf=new Intl.NumberFormat('en')}
+function over(b){return b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1}
+function fit(){var hidden=0,bad=0;document.querySelectorAll('.fit').forEach(function(box){box.querySelectorAll('li.more').forEach(function(m){m.remove()});var items=box.querySelectorAll('li');items.forEach(function(li){li.hidden=false});if(!over(box))return;var more=document.createElement('li');more.className='more';box.appendChild(more);var cut=0,n=items.length;while(cut<n&&over(box)){cut++;items[n-cut].hidden=true;more.textContent='+'+nf.format(cut)}hidden+=cut;if(over(box))bad++;});
+document.querySelectorAll('.sheet,[data-box]').forEach(function(b){if(over(b))bad++});html.setAttribute('data-hidden',String(hidden));html.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

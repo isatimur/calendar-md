@@ -1,0 +1,53 @@
+{
+  "name": "calendar-md",
+  "version": "0.1.0",
+  "description": "Ask for a calendar or planner for any year and language, and print it. Agent skill and zero-dependency Node CLI.",
+  "type": "module",
+  "bin": {
+    "calendar-md": "cli/calendar-md.mjs"
+  },
+  "files": [
+    "cli",
+    "schema",
+    "skills",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check-repo.mjs",
+    "print-check": "node scripts/print-check.mjs",
+    "site": "node scripts/build-site.mjs",
+    "og": "node scripts/og/render-og.mjs",
+    "shots": "node scripts/shoot-site.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "calendar",
+    "planner",
+    "wall-calendar",
+    "habit-tracker",
+    "i18n",
+    "print",
+    "html",
+    "pdf",
+    "agent-skill",
+    "claude-code",
+    "claude-skill",
+    "skills",
+    "cli"
+  ],
+  "author": "Timur Isachenko (https://github.com/isatimur)",
+  "homepage": "https://isatimur.github.io/calendar-md/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isatimur/calendar-md.git"
+  },
+  "bugs": {
+    "url": "https://github.com/isatimur/calendar-md/issues"
+  },
+  "license": "MIT"
+}

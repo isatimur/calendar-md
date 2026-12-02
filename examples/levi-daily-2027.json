@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/calendar-md/main/schema/calendar-md.schema.json",
+  "title": "יומן עבודה — דנה לוי",
+  "subtitle": "סטודיו לעיצוב, שבוע של השקה",
+  "layout": "daily",
+  "start": "2027-04-04",
+  "end": "2027-04-08",
+  "locale": "he-IL",
+  "week_start": "sunday",
+  "time_zone": "Asia/Jerusalem",
+  "day_hours": [8, 20],
+  "theme": "swiss",
+  "paper": "a5",
+  "events": [
+    { "date": "2027-04-04", "label": "פגישת צוות 9:00" },
+    { "date": "2027-04-05", "label": "הצגה ללקוח — בית קפה אורנים" },
+    { "date": "2027-04-06", "label": "נועה", "kind": "birthday" },
+    { "date": "2027-04-07", "label": "השקת האתר" },
+    { "date": "2027-04-08", "label": "רואה החשבון 16:00" }
+  ]
+}

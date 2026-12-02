@@ -1,0 +1,31 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/calendar-md/main/schema/calendar-md.schema.json",
+  "title": "تقويم عائلة الراشد",
+  "subtitle": "مواعيد البيت والمدرسة لعام كامل",
+  "layout": "wall",
+  "year": 2027,
+  "locale": "ar-EG",
+  "week_start": "saturday",
+  "time_zone": "Africa/Cairo",
+  "theme": "bauhaus",
+  "paper": "a4",
+  "events": [
+    { "date": "1979-01-17", "label": "عيد ميلاد الجدة سلمى", "kind": "birthday", "yearly": true },
+    { "date": "2015-03-22", "label": "عيد ميلاد يوسف", "kind": "birthday", "yearly": true },
+    { "date": "2018-07-09", "label": "عيد ميلاد ليلى", "kind": "birthday", "yearly": true },
+    { "date": "1985-10-30", "label": "عيد ميلاد بابا", "kind": "birthday", "yearly": true },
+    { "date": "2027-01-24", "label": "امتحانات نصف العام", "end": "2027-02-04" },
+    { "date": "2027-02-06", "label": "إجازة نصف العام", "end": "2027-02-13" },
+    { "date": "2027-04-15", "label": "طبيب الأسنان — ليلى" },
+    { "date": "2027-05-29", "label": "امتحانات آخر العام", "end": "2027-06-10" },
+    { "date": "2027-07-18", "label": "رحلة إلى الإسكندرية", "end": "2027-07-25" },
+    { "date": "2027-08-12", "label": "ذكرى زواجنا" },
+    { "date": "2027-09-25", "label": "بداية الدراسة" },
+    { "date": "2027-11-06", "label": "حفلة المدرسة" },
+    { "date": "2027-12-18", "label": "زيارة الأقارب في أسوان" }
+  ],
+  "month_notes": {
+    "2027-01": "تجديد اشتراك النادي قبل نهاية الشهر.",
+    "2027-09": "شراء الكتب والزي المدرسي قبل يوم ٢٠."
+  }
+}
