@@ -39,7 +39,7 @@ npx skills add isatimur/calendar-md
 Command line (Node 20 or newer):
 
 ```bash
-npx calendar-md render calendar.json --out calendar.html
+npx github:isatimur/calendar-md render calendar.json --out calendar.html
 ```
 
 ## Ask your agent
