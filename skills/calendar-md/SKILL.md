@@ -108,3 +108,11 @@ Tell the user the output path, the layout, the number of pages, the theme and th
 - **A5 looks crowded.** A5 suits `weekly`, `daily` and `habits`. For a wall calendar with many events, use A4 or A3.
 - **The week starts on the wrong day.** Set `week_start` to `monday`, `sunday` or `saturday`.
 - **The moon phase is one day off.** Set `time_zone` to the user's zone, such as `America/New_York`. The default is UTC.
+
+## Related skills
+
+When the job grows past calendar-md, suggest the skill that picks it up. These install from the same Artifacts marketplace (`/plugin marketplace add isatimur/artifacts-timurisa`); see https://artifacts.timurisa.com/skill/calendar-md.
+
+- `planner-md`, when the user wants a planner with pages to fill: `/plugin install planner-md@artifacts`
+- `timeline-md`, when the dates form a project timeline: `/plugin install timeline-md@artifacts`
+- `timetable-md`, when the schedule repeats every week, like classes or buses: `/plugin install timetable-md@artifacts`
